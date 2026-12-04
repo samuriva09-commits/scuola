@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f9;
+                margin: 0;
+                padding: 40px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            h1 {
+                color: #1e293b;
+                margin-bottom: 22px;
+            }
+
+            input {
+                display: block;
+                width: 300px;
+                padding: 11px 12px;
+                margin-bottom: 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font-size: 14px;
+                background-color: #ffffff;
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #0284c7;
+            }
+
+            button {
+                width: 300px;
+                padding: 11px;
+                background-color: #0284c7;
+                color: #ffffff;
+                border: none;
+                border-radius: 8px;
+                font-size: 15px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background-color: #0369a1;
+            }
+
+            .link-pagina {
+                display: inline-block;
+                width: 300px;
+                box-sizing: border-box;
+                text-align: center;
+                margin-top: 10px;
+                padding: 10px;
+                background-color: #ffffff;
+                color: #0284c7;
+                border: 1px solid #0284c7;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            .link-pagina:hover {
+                background-color: #e0f2fe;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>1. Dati Personali</h1>
+        
+        <input type="text" id="nome" placeholder="Nome">
+        <input type="text" id="cognome" placeholder="Cognome">
+        <input type="text" id="eta" placeholder="Eta">
+        <input type="text" id="sesso" placeholder="Sesso">
+        <button onclick="salva()">Salva</button>
+        <a href="pagina2.html" class="link-pagina">Vai a Pagina 2</a>
+
+        <script>
+            function salva() {
+                var nome = document.getElementById("nome").value;
+                var cognome = document.getElementById("cognome").value;
+                var eta = document.getElementById("eta").value;
+                var sesso = document.getElementById("sesso").value;
+
+                var elementi = [nome, cognome, eta, sesso];
+                var datipersonali = elementi.join("|");
+
+                localStorage.setItem("pagina1", datipersonali);
+            }
+        </script>
+    </body>
+</html>
