@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <title>4. Riepilogo</title>
+    </head>
+    <body>
+        <h1>4. Riepilogo</h1>
+        <h5>dati personali</h5>
+        <table>
+            <tr>
+                <td id="nome">nome</td>
+                <td id="cognome">cognome</td>
+                <td id="eta">età</td>
+                <td id="sesso">sesso</td>
+            </tr>
+        </table>
+        <h5>dati di spedizione</h5>
+        <table>
+            <tr>
+                <td id="indirizzo_spedizione">indirizzo</td>
+                <td id="citta_spedizione">città</td>
+                <td id="nazione_spedizione">nazione</td>
+            </tr>
+        </table>
+        <h5>dati di fatturazione</h5>
+        <table>
+            <tr>
+                <td id="indirizzo_fatturazione">indirizzo</td>
+                <td id="citta_fatturazione">città</td>
+                <td id="nazione_fatturazione">nazione</td>
+                <td id="codice_fiscale">codice fiscale</td>
+            </tr>
+        </table>
+        <script>
+            function vedirecap() {
+                var p1 = (localStorage.getItem("pagina1")).split("|");
+                var p2 = (localStorage.getItem("pagina2")).split("|");
+                var p3 = (localStorage.getItem("pagina3")).split("|");
+
+                document.getElementById("nome").textContent = p1[0];
+                document.getElementById("cognome").textContent = p1[1];
+                document.getElementById("eta").textContent = p1[2];
+                document.getElementById("sesso").textContent = p1[3];
+
+                document.getElementById("indirizzo_spedizione").textContent = p2[0];
+                document.getElementById("citta_spedizione").textContent = p2[1];
+                document.getElementById("nazione_spedizione").textContent = p2[2];
+
+                document.getElementById("indirizzo_fatturazione").textContent = p3[0];
+                document.getElementById("citta_fatturazione").textContent = p3[1];
+                document.getElementById("nazione_fatturazione").textContent = p3[2];
+                document.getElementById("codice_fiscale").textContent = p3[3];
+
+                vedirecap()
+            }
+        </script>
+    </body>
+</html>
